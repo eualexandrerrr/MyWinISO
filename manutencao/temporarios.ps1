@@ -14,7 +14,8 @@ $log = Join-Path $env:LOCALAPPDATA 'mywiniso-temporarios.log'
 function Tamanho { [math]::Round((Get-ChildItem -LiteralPath $env:TEMP -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum / 1GB, 2) }
 $antes = Tamanho
 $erros = @()
-Get-ChildItem -Path $env:TEMP -Recurse -Force -ErrorAction SilentlyContinue -ErrorVariable +erros |
+$temporarias = @($env:TEMP, (Join-Path $env:LOCALAPPDATA 'Temp')) | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -Unique
+Get-ChildItem -Path $temporarias -Recurse -Force -ErrorAction SilentlyContinue -ErrorVariable +erros |
     Where-Object { $_.CreationTime -lt (Get-Date).AddDays(-1) } |
     Remove-Item -Recurse -Force -ErrorAction SilentlyContinue -ErrorVariable +erros
 $depois = Tamanho
