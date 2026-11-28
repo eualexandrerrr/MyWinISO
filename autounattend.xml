@@ -898,8 +898,8 @@ Faz 'Políticas: telemetria, sugestões, Copilot, widgets, anúncios, Edge, Wind
     Set-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Dsh'                            'AllowNewsAndInterests'          0
     Set-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AdvertisingInfo'        'DisabledByGroupPolicy'          1
     Set-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'                           'HideFirstRunExperience'         1
-    Set-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\Recommended'               'BackgroundModeEnabled'          0
-    Set-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\Recommended'               'StartupBoostEnabled'            0
+    Set-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'                           'BackgroundModeEnabled'          0   # obrigatória: como Recomendada o Edge ainda abria no logon
+    Set-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'                           'StartupBoostEnabled'            0
     Set-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU'       'NoAutoRebootWithLoggedOnUsers'  1
     Set-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\OneDrive'                'DisableFileSyncNGSC'            1   # OneDrive não volta
     Set-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'                           'HubsSidebarEnabled'             0   # sem Copilot na barra lateral do Edge

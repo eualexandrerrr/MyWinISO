@@ -5,5 +5,8 @@
   "terminal.integrated.fontSize": 12.5,
   "terminal.integrated.cursorStyle": "block",
   "terminal.integrated.cursorBlinking": false,
-  "terminal.integrated.scrollback": 100000
+  "terminal.integrated.scrollback": 100000,
+  "java.gradle.buildServer.enabled": "off",
+  "java.import.gradle.enabled": false,
+  "gradle.autoDetect": "off"
 }

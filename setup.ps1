@@ -1417,7 +1417,24 @@ Etapa 'Energia' {
     powercfg.exe /change hibernate-timeout-ac 0
     powercfg.exe /change monitor-timeout-ac 5
     powercfg.exe /hibernate off
+    # USB sem suspensão seletiva: o hub "cochilando" atrasa mouse, teclado e headset ao acordar (27/11/2026).
+    Passo 'USB sem suspensão seletiva'
+    powercfg.exe /setacvalueindex $guid 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0
+    powercfg.exe /setdcvalueindex $guid 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0
+    powercfg.exe /setactive $guid
     Passo ((powercfg.exe /getactivescheme) -join ' ')
+
+    # NTFS para node_modules e git (27/11/2026): sem nome curto 8.3 e sem gravar "último acesso" a cada
+    # leitura. Os dois custam uma escrita extra por arquivo e pesam em npm install com dezenas de milhares.
+    Passo 'NTFS sem nomes 8.3 em C: e D: e sem gravar último acesso'
+    foreach ($vol in 'C:', 'D:') { if (Test-Path "$vol\") { fsutil.exe 8dot3name set $vol 1 | Out-Null } }
+    fsutil.exe behavior set disablelastaccess 1 | Out-Null
+
+    # Hypervisor desligado no boot (27/11/2026). O WSL ligava o hypervisor mesmo sem distro instalada, e com
+    # ele vem a VBS: custo em jogo e latência, e o emulador Android (AEHD) só acelera com o hypervisor fora.
+    # Perde WSL2, Docker e Sandbox, que não são usados. Para voltar: bcdedit /set hypervisorlaunchtype auto.
+    Passo 'hypervisor desligado no boot (AEHD do emulador e jogos sem VBS)'
+    bcdedit.exe /set hypervisorlaunchtype off | Out-Null
 
     # Memória, pelo hardware. Pagefile no C: começando em metade da RAM (4 a 16 GB, cabe um dump de kernel) e
     # podendo crescer até o tamanho da RAM (8 a 48 GB). Fixo em 16 GB o limite de commit ficava em RAM + 16:
