@@ -874,6 +874,11 @@ Etapa 'Preferências do usuário' {
                    'SubscribedContent-353696Enabled', 'SubscribedContent-353698Enabled', 'SystemPaneSuggestionsEnabled') {
         Set-Reg $cdm $n 0
     }
+    Passo 'submenu abre em 0,1 s (padrão 0,4 s) e janela sem animação ao minimizar'
+    Set-Reg 'HKCU:\Control Panel\Desktop' 'MenuShowDelay' '100' 'String'
+    Set-Reg 'HKCU:\Control Panel\Desktop\WindowMetrics' 'MinAnimate' '0' 'String'
+    Passo 'otimizações para jogos em janela/sem borda (flip model: menos atraso e G-Sync fora da tela cheia)'
+    Set-Reg 'HKCU:\Software\Microsoft\DirectX\UserGpuPreferences' 'DirectXUserGlobalSettings' 'SwapEffectUpgradeEnable=1;' 'String'
     Passo 'mouse sem aceleração'
     $mouse = 'HKCU:\Control Panel\Mouse'
     Set-Reg $mouse 'MouseSpeed'      '0' 'String'
@@ -1881,6 +1886,9 @@ Etapa 'Chrome e Discord: Proton Pass, extensões e Vencord' {
     Passo 'sem detecção de vazamento e sem preenchimento de cartão, que também puxam para o cofre do Chrome'
     Set-Reg $pol 'PasswordLeakDetectionEnabled' 0
     Set-Reg $pol 'AutofillCreditCardEnabled'    0
+    # Em 27/11/2026 a aceleração estava desligada e o Chrome desenhava tudo no processador (ANGLE d3d11-warp).
+    Passo 'aceleração de hardware do Chrome sempre ligada (páginas e vídeo na placa de vídeo)'
+    Set-Reg $pol 'HardwareAccelerationModeEnabled' 1
 
     $lista = "$pol\ExtensionInstallForcelist"
     $i = 0
@@ -2319,7 +2327,8 @@ Etapa 'Barra de tarefas e tarefa de logon' {
         New-Item -Path $par[0] -Force | Out-Null
         foreach ($nome in $par[1..($par.Count - 1)]) { Set-ItemProperty -Path $par[0] -Name $nome -Value $desligado -Type Binary }
     }
-    Passo 'logon em escada: Lightshot aos 30 s, Discord aos 60 s, Spotify e Steam em seguida (fora do Run)'
+    # Discord e Steam ficam desligados no Run e, desde 27/11/2026, a tarefa também não os abre.
+    Passo 'logon em escada: Lightshot, Chrome e Spotify pela tarefa; Discord e Steam só quando abrir à mão'
     # o script fica no próprio clone: o git pull atualiza a tarefa, e não depende do Google Drive estar sincronizado
     $onlogon = Join-Path $aqui 'startup\startup-onlogon.ps1'
     # conhost --headless: o -WindowStyle Hidden ainda pisca a janela do PowerShell no logon

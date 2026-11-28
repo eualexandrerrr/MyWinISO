@@ -218,7 +218,7 @@ Insync e Maestro não existem no winget; Google Drive oficial entra no lugar do 
 | `monitores/` | `monitores.json` com resolução, Hz, orientação e posição de cada monitor, e o `monitores.ps1` que aplica |
 | `terminal/settings.json` | perfis do Windows Terminal: TerminalCode, PowerShell 7 (padrão), Windows PowerShell, Prompt de Comando e Git Bash (symlink) |
 | `perfil/avatar.png` | foto da conta, redimensionada pelo setup para os tamanhos que o Windows usa |
-| `startup/startup-onlogon.ps1` | tarefa de logon: maximiza o Discord, posiciona duas janelas do Chrome no monitor vertical, backup do histórico do terminal |
+| `startup/startup-onlogon.ps1` | tarefa de logon: abre Lightshot, Chrome, Spotify e VS Code em escada, posiciona duas janelas do Chrome no monitor vertical, backup do histórico do terminal |
 | `vscode/settings.json` | o que o `setup.ps1` mescla no `settings.json` do VS Code |
 
 ## Fazer o pendrive
@@ -402,7 +402,7 @@ Aplicadas pelo `setup.ps1`, então valem em qualquer Windows onde ele rodar.
 | Sons | esquema "Sem sons" |
 | Do Sophia Script | o que faltava do preset do farag2, cruzado função por função: relatório de erros e feedback off, AutoPlay off, Acesso Rápido sem recentes/frequentes, diálogo de cópia detalhado, conflitos de merge visíveis, Edge sem criar atalho, sem animação do primeiro logon, atalhos sem o sufixo "- Atalho", sites sem ler a lista de idiomas, BSoD com os parâmetros, F1 sem abrir o Edge, Painel de Controle em ícones grandes, Iniciar sem "mais usados"/"adicionados recentemente"/avisos de conta, sem "procurar na Loja", sem destaques da busca, sem impressora padrão automática, sem anúncio do OneDrive, placa de rede sem economia de energia, Microsoft Update junto do Windows Update. Fora de propósito: DNS over HTTPS (troca o DNS do roteador) e os itens de segurança (sandbox do Defender, PUA, proteção de rede) |
 | Energia | Desempenho Máximo, nunca suspende nem hiberna; a tela apaga depois de 5 minutos parada; USB sem suspensão seletiva |
-| Desempenho | hypervisor desligado no boot (sem VBS; o AEHD do emulador Android só acelera assim; WSL2, Docker e Sandbox ficam de fora); NTFS sem nomes 8.3 e sem gravar último acesso (npm e git mais rápidos); VS Code sem importar o Gradle da pasta `android/` (abria 6 daemons Gradle e 2 Kotlin a cada projeto Expo); Edge sem Startup Boost por política obrigatória |
+| Desempenho | hypervisor desligado no boot (sem VBS; o AEHD do emulador Android só acelera assim; WSL2, Docker e Sandbox ficam de fora); NTFS sem nomes 8.3 e sem gravar último acesso (npm e git mais rápidos); VS Code sem importar o Gradle da pasta `android/` (abria 6 daemons Gradle e 2 Kotlin a cada projeto Expo); Edge sem Startup Boost por política obrigatória; Chrome com aceleração de hardware por política (estava desenhando no processador); otimizações para jogos em janela ligadas; submenu em 0,1 s e sem animação ao minimizar; Discord e Steam não abrem no logon |
 | RDP | ligado como host com autenticação de rede; precisa da senha da conta |
 | FXServer | porta 30120 TCP e UDP liberada de entrada em todos os perfis de rede, para qualquer servidor FiveM/RedM; o Defender não varre o `FXServer.exe` nem as pastas da raiz de `D:` que tenham `txData\FXServer.exe` (detectadas na hora, então projeto novo entra sozinho na próxima rodada) |
 | Terminal | Windows Terminal é o console padrão do sistema; tudo abre nele em abas. PowerShell 7 é o padrão, e o menu tem Windows PowerShell, Prompt de Comando e Git Bash |

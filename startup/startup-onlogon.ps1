@@ -173,12 +173,9 @@ Abrir 'Lightshot' "${env:ProgramFiles(x86)}\Skillbrains\lightshot\Lightshot.exe"
 # --restore-last-session traz de volta as janelas da sessão anterior (o reposicionamento abaixo precisa de duas).
 Abrir 'chrome' "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" '--restore-last-session' 30
 Start-Sleep -Seconds 30
-Abrir 'Discord' "$env:LOCALAPPDATA\Discord\Update.exe" '--processStart Discord.exe' 45
-Start-Sleep -Seconds 10
+# Discord e Steam não abrem mais no logon (27/11/2026): ocupavam ~1,5 GB parados; abro quando for usar.
 Abrir 'Spotify' "$env:APPDATA\Spotify\Spotify.exe" '--autostart --minimized' 30
 Start-Sleep -Seconds 15
-Abrir 'steam' "${env:ProgramFiles(x86)}\Steam\steam.exe" '-silent'
-Start-Sleep -Seconds 10
 # a tarefa 'VS Code atualizado' pode estar baixando ou instalando: abrir no meio estraga a atualização (espera até 4 min)
 for ($i = 0; $i -lt 120 -and ((Get-ScheduledTask -TaskPath '\mywiniso\' -TaskName 'VS Code atualizado' -ErrorAction Ignore).State -eq 'Running' -or (Get-Process -Name 'VSCodeUserSetup*' -ErrorAction Ignore)); $i++) { Start-Sleep -Seconds 2 }
 Abrir 'Code' "$env:LOCALAPPDATA\Programs\Microsoft VS Code\Code.exe" ''
@@ -188,21 +185,6 @@ Abrir 'Code' "$env:LOCALAPPDATA\Programs\Microsoft VS Code\Code.exe" ''
 & (Join-Path (Split-Path $PSScriptRoot -Parent) 'taskbar\bandeja.ps1')
 
 Start-Sleep -Seconds 3
-
-Write-Host "=== Maximizando Discord ==="
-$discordHwnd = [WinAPI]::FindWindowByProcess("Discord")
-if ($discordHwnd -ne [IntPtr]::Zero) {
-    $sb = New-Object System.Text.StringBuilder 256
-    [WinAPI]::GetWindowText($discordHwnd, $sb, 256) | Out-Null
-    Write-Host "Discord encontrado: $($sb.ToString())"
-    [WinAPI]::ShowWindow($discordHwnd, [WinAPI]::SW_RESTORE) | Out-Null
-    Start-Sleep -Milliseconds 200
-    [WinAPI]::ShowWindow($discordHwnd, [WinAPI]::SW_MAXIMIZE) | Out-Null
-    [WinAPI]::ForceForeground($discordHwnd)
-    Write-Host "Discord maximizado"
-} else {
-    Write-Host "Discord nao encontrado"
-}
 
 Write-Host "=== Maximizando Spotify ==="
 $spotifyHwnd = [WinAPI]::FindWindowByProcess("Spotify")
