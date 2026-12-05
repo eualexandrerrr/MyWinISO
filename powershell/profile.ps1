@@ -95,13 +95,11 @@ function x {
     # xhigh no Opus e consumia demais; com a flag, o que estiver gravado lá não decide mais a abertura.
     # Exceção API (pedido do Alexandre, 01/11/2026): sessão aberta com --api é sempre max, sem exceção.
     # Opus passou de medium para high (pedido do Alexandre, 15/11/2026).
+    # Tudo volta a abrir em medium, Opus e Sonnet inclusive (pedido do Alexandre, 05/12/2026: "effort padrão sempre medium").
     # Fora da API, --effort na mão vence.
     $esforco = @()
     if ($usarApi) { $esforco = '--effort', 'max' }
-    elseif (-not ($args | Where-Object { $_ -eq '--effort' })) {
-        if ($modelo -match 'sonnet|opus') { $esforco = '--effort', 'high' }
-        else { $esforco = '--effort', 'medium' }
-    }
+    elseif (-not ($args | Where-Object { $_ -eq '--effort' })) { $esforco = '--effort', 'medium' }
     $inicio = Get-Date
     # MCPs pesados só quando forem usados (17/10/2026). Cada MCP ativo põe instruções e a lista de ferramentas no
     # contexto de toda resposta, mesmo sem uso. Os de baixo ficam bloqueados nesta sessão (deniedMcpServers num
